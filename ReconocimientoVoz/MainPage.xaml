@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReconocimientoVoz.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Label Text="Control por Voz" FontSize="36" FontAttributes="Bold" HorizontalOptions="Center"/>
+
+            <!-- Aqui ira el cuadro de color -->
+            <Border></Border>
+
+            <Button x:Name="StartRecognition" Clicked="StartRecognition_Clicked"
+                    Text="Iniciar Reconocimineto" BackgroundColor="Green"/>
+            
+            <!-- aqui ira la ultima accion del programa -->
+            <Label Text="Color cambiado a Amarillo" HorizontalOptions="Center"/>
+
+            <Border StrokeShape="RoundRectangle 10" Padding="10">
+                <VerticalStackLayout>
+                    <Label Text="Transcipción"/>
+                    <Label Text="amarillo" FontSize="20"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Comandos disponibles" FontSize="22" FontAttributes="Bold"/>
+
+            <Grid ColumnSpacing="5" RowSpacing="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Row="0" Grid.Column="0" BackgroundColor="LightCoral"  
+                        StrokeShape="RoundRectangle 10,10,10,10" Padding="15" 
+                        StrokeThickness="2" Stroke="Red">
+                    <Label Text="Rojo"/>
+
+                </Border>
+                <Border Grid.Row="0" Grid.Column="1" BackgroundColor="PaleTurquoise"  
+                        StrokeShape="RoundRectangle 10,10,10,10" Padding="15" 
+                        StrokeThickness="2" Stroke="Blue">
+                    <Label Text="Azul"/>
+
+                </Border>
+               
+                
+                <Border Grid.Row="1" Grid.Column="0" BackgroundColor="PaleGoldenrod"  
+                        StrokeShape="RoundRectangle 10,10,10,10" Padding="15" 
+                        StrokeThickness="2" Stroke="Yellow">
+                    <Label Text="Amarillo"/>
+
+                </Border>
+                <Border Grid.Row="1" Grid.Column="1" BackgroundColor="PaleGreen"  
+                        StrokeShape="RoundRectangle 10,10,10,10" Padding="15" 
+                        StrokeThickness="2" Stroke="Green">
+                    <Label Text="Verde"/>
+
+                </Border>
+                
+                
+                <Border Grid.Row="2" Grid.Column="0" BackgroundColor="Coral"  
+                        StrokeShape="RoundRectangle 10,10,10,10" Padding="15" 
+                        StrokeThickness="2" Stroke="Orange">
+                    <Label Text="Naranja"/>
+
+                </Border>
+                <Border Grid.Row="2" Grid.Column="1" BackgroundColor="DarkOrchid"  
+                        StrokeShape="RoundRectangle 10,10,10,10" Padding="15" 
+                        StrokeThickness="2" Stroke="Purple">
+                    <Label Text="Morado"/>
+
+                </Border>
+                
+                
+                <Border Grid.Row="3" Grid.Column="0" BackgroundColor="AliceBlue"  
+                        StrokeShape="RoundRectangle 10,10,10,10" Padding="15" 
+                        StrokeThickness="2" Stroke="WhiteSmoke">
+                    <Label Text="Blanco"/>
+
+                </Border>
+                <Border Grid.Row="3" Grid.Column="1" BackgroundColor="Black"  
+                        StrokeShape="RoundRectangle 10,10,10,10" Padding="15" 
+                        StrokeThickness="2" Stroke="Black">
+                    <Label Text="Negro"/>
+
+                </Border>
+                
+            </Grid>
+        </VerticalStackLayout>
+        
+    </ScrollView>
+
+</ContentPage>
