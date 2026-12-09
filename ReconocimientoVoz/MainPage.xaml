@@ -11,18 +11,23 @@
             <Label Text="Control por Voz" FontSize="36" FontAttributes="Bold" HorizontalOptions="Center"/>
 
             <!-- Aqui ira el cuadro de color -->
-            <Border></Border>
+            <Border x:Name="CuadroColor"
+                    HeightRequest="120"
+                    BackgroundColor="LightGray"
+                    StrokeShape="RoundRectangle 15"
+                    StrokeThickness="2"
+                    Stroke="Gray" />
 
             <Button x:Name="StartRecognition" Clicked="StartRecognition_Clicked"
                     Text="Iniciar Reconocimineto" BackgroundColor="Green"/>
             
             <!-- aqui ira la ultima accion del programa -->
-            <Label Text="Color cambiado a Amarillo" HorizontalOptions="Center"/>
+            <Label x:Name="EstadoLabel" Text="Pulsa el botón y di un color" HorizontalOptions="Center"/>
 
             <Border StrokeShape="RoundRectangle 10" Padding="10">
                 <VerticalStackLayout>
-                    <Label Text="Transcipción"/>
-                    <Label Text="amarillo" FontSize="20"/>
+                    <Label Text="Transcripción:" FontAttributes="Bold"/>
+                    <Label x:Name="TranscripcionLabel" Text="..." FontSize="20"/>
                 </VerticalStackLayout>
             </Border>
 
