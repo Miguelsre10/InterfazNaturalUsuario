@@ -1,0 +1,38 @@
+Para el reconocimiento de voz se necesita el paquete NuGet CommunityToolkit.Maui
+Se puede incluir desde el Visual Studio, desde Administrar paquetes de NuGet --> examinar
+O desde la consola con el comando
+dotnet add package CommunityToolkit.Maui --version 16.0.0
+
+
+Se debe registrar en MauiProgram.cs
+
+using CommunityToolkit.Maui;
+
+y en el builder se debe 
+.UseMauiCommunityToolkit()
+incluir tras el
+.UseMauiApp<App>()
+
+
+Y tambien se incluye en el archivo con
+using CommunityToolkit.Maui.Media;
+
+
+Permisos.
+Primero se declaran los permisos en los archivos de cada plataforma
+1. Android
+
+Se abre Platforms/Android/AndroidManifest.xml
+Con el entorno visual de VS se buscaran los permisos en el apartado de Permisos necesarios
+Si se abre con un editor de texto, dentro del <manifest> se debe añadir
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
+y
+<queries>
+	<intent>
+		<action android:name="android.speech.RecognitionService" />
+	</intent>
+</queries>
+
+
+desde el code behind se pedirán los permisos al usario usando
+bool permitido = await speechToText.RequestPermissions(CancellationToken.None);
