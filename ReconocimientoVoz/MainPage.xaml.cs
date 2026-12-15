@@ -71,7 +71,7 @@ namespace ReconocimientoVoz
             //pide los permisos, pasamos el token de cancelacion para abortar la operacion en
             //caso de que sea necesario e interrumpir la espera 
             // ej: el usuario sale de la página o cierra la app
-            // si el token cambia de estado a cancelado mientras se espera en el await, se aborta la operacoin
+            // si el token cambia de estado a cancelado mientras se espera en el await, se aborta la operación
             bool tienePermiso = await _speechToText.RequestPermissions(_cts.Token);
 
             if (!tienePermiso)
@@ -219,13 +219,5 @@ namespace ReconocimientoVoz
             return false;
         }
 
-
-
-        /*
-         * Apple
-         * No funciona el metodo que detiene el reconocimineto
-         * 
-         * 
-         */
     }
 }
