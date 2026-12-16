@@ -55,22 +55,6 @@ private static readonly Dictionary<string, Color> Colores = new()
 };
 ```
 
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant App as App (MainPage)
-    participant Voz as Reconocedor de voz
-    Usuario->>App: Pulsa Iniciar Reconocimiento
-    App->>Voz: RequestPermissions()
-    Voz-->>App: Permiso concedido
-    App->>Voz: StartListenAsync(es-ES)
-    Usuario->>Voz: Dice "ponlo en azul"
-    Voz-->>App: RecognitionResultUpdated (texto parcial)
-    App->>App: AplicarColor() pinta el cuadro de azul
-    Voz-->>App: RecognitionResultCompleted (texto final)
-    App->>App: El botón vuelve a verde
-```
-
 **Detalles técnicos**
 
 - Los eventos de voz pueden llegar desde otro hilo, y la pantalla solo se puede cambiar desde el hilo principal. Por eso los cambios se hacen dentro de `MainThread.BeginInvokeOnMainThread`.
