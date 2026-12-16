@@ -79,3 +79,86 @@ private static readonly Dictionary<string, Color> Colores = new()
 - [ ] Poder elegir el idioma.
 - [ ] Que el botón de detener funcione también en iPhone.
 - [ ] Hacer visible la palabra "Negro" en la lista de comandos (ahora es texto negro sobre fondo negro).
+
+---
+
+## Detección de movimiento
+
+Pulsa el botón para empezar a leer el acelerómetro del dispositivo. La aplicación mide la fuerza del movimiento, la clasifica en niveles de intensidad y cambia el color del borde según el nivel.
+
+### API utilizada
+
+`Microsoft.Maui.Devices.Sensors.Accelerometer`, incluida en .NET MAUI, por lo que no requiere paquetes NuGet.
+
+### Uso
+
+| Miembro | Para qué sirve |
+| ------- | -------------- |
+| `Accelerometer.Default` | Instancia del acelerómetro (única) |
+| `.IsSupported` | Comprueba si el dispositivo tiene acelerómetro |
+| `.IsMonitoring` | Indica si el sensor está activo |
+| `.Start(SensorSpeed.Game)` | Inicia la lectura (~50 Hz) |
+| `.Stop()` | Detiene la lectura |
+| `.ReadingChanged` | Evento: nueva lectura (X, Y, Z en unidades de g) |
+| `.ShakeDetected` | Evento: el sistema detecta una sacudida |
+
+> El acelerómetro **no requiere permisos** para su uso.
+
+### Cálculos
+
+El acelerómetro mide el efecto de la gravedad sobre el dispositivo, así que en reposo la magnitud vale aproximadamente 1 g.
+
+- **Magnitud:** $\sqrt{x^2 + y^2 + z^2} \approx 1$
+- **Fuerza:** $F = |magnitud - 1|$
+- **Pico de ventana:** el valor máximo de los últimos 500 ms, para que el color no parpadee.
+
+### Interfaz de usuario
+
+La interfaz está hecha con XAML.
+
+**Variables y objetos**
+
+| Nombre | Tipo | Descripción |
+| ------ | ---- | ----------- |
+| `Intensidad` | `enum` | Los cuatro niveles que vamos a usar |
+| `UmbralFlojo`, `UmbralMediano`, `UmbralFuerte` | `double` | Valor en el que empieza cada nivel de intensidad |
+| `VentanaPico` | `long` | Tamaño en milisegundos de la cola de lecturas que se conservan para evitar el parpadeo de la interfaz |
+| `_lecturas` | `Queue<(long Tiempo, double Fuerza)>` | Cola de lecturas con su instante de lectura |
+| `_agitaciones` | `int` | Número de agitaciones detectadas |
+
+**Eventos**
+
+| Evento | Origen | Cuándo se produce |
+| ------ | ------ | ----------------- |
+| `Clicked` | `BtnDetectar` | Cuando se pulsa el botón |
+| `ReadingChanged` | `Accelerometer` | El sensor entrega una lectura |
+| `ShakeDetected` | `Accelerometer` | El sistema detecta una sacudida |
+
+### Manejadores de eventos
+
+**`BtnDetectar_OnClicked`**
+
+Funciona como interruptor según `Accelerometer.Default.IsMonitoring`:
+
+- Si está activo: `Stop()`, se desuscribe de los dos eventos (`-=`), muestra reposo y el botón vuelve a "Iniciar".
+- Si no está activo: vacía la cola, pone el contador a 0, se suscribe a los eventos (`+=`) y llama a `Start(SensorSpeed.Game)`.
+
+Si `IsSupported` es `false`, muestra "Acelerómetro no disponible" y no hace nada más.
+
+**`Accelerometer_ReadingChanged`**
+
+1. Lee `e.Reading.Acceleration` (X, Y, Z).
+2. Entra en `MainThread.BeginInvokeOnMainThread(...)`, porque los eventos de sensores pueden llegar fuera del hilo de la interfaz y tocar un control desde otro hilo lanza una excepción.
+3. Calcula la magnitud y la fuerza.
+4. Guarda la lectura en la cola y descarta las realizadas hace más de 500 ms.
+5. Actualiza los `Label` con formato `{valor:F2}` (2 decimales).
+6. Clasifica el pico con `Clasificar(_lecturas.Max(l => l.Fuerza))` y lo muestra.
+
+**`Accelerometer_ShakeDetected`**
+
+Suma 1 a `_agitaciones` y actualiza la etiqueta. La comprobación de `IsMonitoring` ignora los eventos que lleguen tras detener las lecturas.
+
+### Métodos auxiliares
+
+- **`Clasificar(double)`**: un `switch` que clasifica las lecturas. Si el valor está por encima del umbral (condición), se le asigna el tipo correspondiente; si no, se pasa a la siguiente comprobación.
+- **`MostrarIntensidad(Intensidad)`**: cambia el color del borde según el nivel de la lectura. En reposo oculta el aro y restaura el color.
